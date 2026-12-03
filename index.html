@@ -1,4 +1,3 @@
-```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -188,7 +187,7 @@
       margin: .78em 0 0;
       padding-top: .64em;
       color: #664721;
-      font: italic 600 clamp(1.09rem, 4.6vw, 1.33rem)/1.25 var(--serif);
+      font: italic 600 clamp(1.06rem, 4.4vw, 1.28rem)/1.32 var(--serif);
     }
 
     .couplet::before {
@@ -392,7 +391,7 @@
 <body>
   <main class="pass">
     <header>
-      <p class="eyebrow">FIRST EXAM • DECEMBER 7</p>
+      <p class="eyebrow">FINAL EXAM OF 6TH SEMESTER • DECEMBER 7</p>
       <h1>Golden Luck Pass <span>— For Sundas</span></h1>
     </header>
 
@@ -400,7 +399,7 @@
       <div class="ticket-rail" aria-hidden="true">
         <span>DECEMBER 7</span>
         <span class="rail-star">✦</span>
-        <span>PASS NO. 01</span>
+        <span>SEMESTER 06</span>
       </div>
 
       <div class="surface" id="surface">
@@ -408,16 +407,17 @@
           <div class="wish">
             <p class="badge"><span aria-hidden="true">✦</span> Official Good Luck Charm</p>
             <h2 id="prizeTitle" tabindex="-1">Best of Luck, Sundas!</h2>
-            <p class="message">Walk into your December 7 paper with complete calm and confidence. You have worked hard for this—trust your mind, stay steady, and shine.</p>
-            <p class="couplet" lang="ur-Latn">
-              <span>Mehnat aur sabr ka phal hamesha roshan hota hai,</span>
-              <span>Har imtehaan mein tumhara hosla sab se buland hota hai.</span>
+            <p class="message">Walk into your final exam of 6th semester on December 7 with complete calm and confidence. You have worked hard for this—trust your mind, stay steady, and shine.</p>
+            <p class="couplet" lang="ps-Latn">
+              <span>Allah de hamesha kamyaba sata,</span>
+              <span>Hamesha da ami abu sr fakhar sara ochat kee,</span>
+              <span>O Allah de dumra was drke che ma khoshala osati.</span>
             </p>
           </div>
 
           <div class="voucher">
             <p class="voucher-label">Post-Paper Celebration Voucher</p>
-            <p class="voucher-value">1x Coffee &amp; Dessert Treat on Me</p>
+            <p class="voucher-value">1x KFC & Chocolate Treat on Me</p>
           </div>
         </article>
 
@@ -456,7 +456,6 @@
       const surface = byId("surface");
       const foil = byId("foil");
 
-      // If Canvas is unavailable, leave the wish and voucher readable.
       if (!foil.getContext) return;
       const ctx = foil.getContext("2d");
       const mask = document.createElement("canvas");
@@ -510,7 +509,6 @@
       function drawFoil(w, h) {
         ctx.save();
 
-        // Opaque metal base, with a soft reflection and a brushed finish.
         const metal = ctx.createLinearGradient(0, 0, w, h * .9);
         [
           [0, "#a16d2d"], [.15, "#d3a451"], [.29, "#f7db8b"],
@@ -549,7 +547,6 @@
           }
         }
 
-        // Double engraved frame and a small stamped star medallion.
         const inset = Math.min(17, w * .045);
         const scale = Math.min(w / 400, 1);
         const x = w / 2;
@@ -620,7 +617,6 @@
         ctx.setTransform(pixelsWide / width, 0, 0, pixelsHigh / height, 0, 0);
         coverage.setTransform(mask.width / width, 0, 0, mask.height / height, 0, 0);
 
-        // Repaint the metal, then restore the scratches after a resize or font load.
         drawFoil(width, height);
         ctx.save();
         ctx.globalCompositeOperation = "destination-out";
@@ -677,8 +673,6 @@
         progressFrame = 0;
         if (revealed) return;
 
-        // Count the scratched area, not gestures. Overlapping strokes do not
-        // count twice. The small mask keeps pixel reads inexpensive.
         const pixels = coverage.getImageData(0, 0, mask.width, mask.height).data;
         let erasedAlpha = 0;
         for (let i = 3; i < pixels.length; i += 4) erasedAlpha += pixels[i];
@@ -823,4 +817,3 @@
   </script>
 </body>
 </html>
-```
