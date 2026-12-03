@@ -1,0 +1,826 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d16">
+  <title>Golden Luck Pass — For Sundas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #090d16;
+      --blue: #162038;
+      --gold: #e8c574;
+      --cream: #fbf6ec;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      padding: max(24px, env(safe-area-inset-top))
+               max(14px, env(safe-area-inset-right))
+               max(24px, env(safe-area-inset-bottom))
+               max(14px, env(safe-area-inset-left));
+      isolation: isolate;
+      color: #f7e8c7;
+      background: radial-gradient(ellipse at 50% 22%, var(--blue), var(--night) 78%);
+      font-family: var(--sans);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 22%, #eed29870 0 1px, transparent 2px),
+        radial-gradient(circle at 87% 28%, #eed29855 0 1px, transparent 2px),
+        radial-gradient(circle at 76% 13%, #eed29846 0 1px, transparent 2px),
+        radial-gradient(circle at 19% 67%, #eed29845 0 1px, transparent 2px),
+        radial-gradient(circle at 91% 74%, #eed29850 0 1px, transparent 2px),
+        radial-gradient(ellipse at 50% 36%, #c48f3015, transparent 48%);
+    }
+
+    .pass {
+      width: 100%;
+      max-width: 440px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8em;
+      margin: 0;
+      color: var(--gold);
+      font-size: .63rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+    }
+
+    .eyebrow::before, .eyebrow::after {
+      content: "";
+      width: clamp(10px, 6vw, 31px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e8c57480);
+    }
+
+    .eyebrow::after { transform: scaleX(-1); }
+
+    h1 {
+      margin: .14em 0 .34em;
+      font: 600 clamp(2.5rem, 9.8vw, 4.15rem)/.92 var(--serif);
+      color: #f9e5b8;
+      text-wrap: balance;
+    }
+
+    h1 span {
+      display: block;
+      margin-top: .24em;
+      color: var(--gold);
+      font-size: .49em;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .ticket {
+      padding: clamp(9px, 2.8vw, 14px);
+      border: 1px solid transparent;
+      border-radius: 21px;
+      background:
+        linear-gradient(150deg, #202b43, #11192b 68%) padding-box,
+        linear-gradient(139deg, #f4d899, #856036 52%, #d3aa60) border-box;
+      box-shadow: 0 24px 52px #03050b99, inset 0 0 0 3px #ead2a011;
+      transition: box-shadow .65s ease;
+    }
+
+    .ticket.is-revealed {
+      box-shadow: 0 24px 52px #03050b99, inset 0 0 0 3px #ead2a018,
+                  0 0 44px #e8c57426;
+    }
+
+    .ticket-rail {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding: 0 3px 9px;
+      color: #e7cd99;
+      font-size: clamp(.54rem, 2vw, .66rem);
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+
+    .ticket-rail span:first-child { text-align: left; }
+    .ticket-rail span:last-child { text-align: right; }
+    .rail-star { color: #ffe5a8; font-size: .95rem; line-height: 1; }
+
+    .surface {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 11px;
+      color: #38281c;
+      background: var(--cream);
+    }
+
+    .prize {
+      background:
+        radial-gradient(ellipse at 50% 0%, #dfb56c33, transparent 66%),
+        repeating-linear-gradient(116deg, #82542008 0 1px, transparent 1px 5px);
+    }
+
+    .wish {
+      padding: clamp(17px, 5.3vw, 27px) clamp(13px, 5vw, 27px) 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .6em;
+      max-width: 100%;
+      margin: 0;
+      padding: .48em .9em;
+      border: 1px solid #c4a166;
+      border-radius: 999px;
+      background: #fff9ee;
+      color: #67461f;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+
+    .prize h2 {
+      margin: .27em 0 .2em;
+      color: #3b291a;
+      font: 700 clamp(2.08rem, 8.5vw, 3.2rem)/.97 var(--serif);
+      text-wrap: balance;
+    }
+
+    .message {
+      max-width: 38ch;
+      margin: 0 auto;
+      color: #44362b;
+      font-size: clamp(.83rem, 3vw, .93rem);
+      line-height: 1.65;
+    }
+
+    .couplet {
+      position: relative;
+      margin: .78em 0 0;
+      padding-top: .64em;
+      color: #664721;
+      font: italic 600 clamp(1.09rem, 4.6vw, 1.33rem)/1.25 var(--serif);
+    }
+
+    .couplet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      translate: -50% 0;
+      width: 34%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #ac8143, transparent);
+    }
+
+    .couplet span { display: block; }
+
+    .voucher {
+      position: relative;
+      padding: 13px 15px 15px;
+      border-top: 1px dashed #aa7d40;
+      background: #eddbb44d;
+    }
+
+    .voucher::before, .voucher::after {
+      content: "";
+      position: absolute;
+      top: -7px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #151e31;
+    }
+
+    .voucher::before { left: -6px; }
+    .voucher::after { right: -6px; }
+
+    .voucher-label {
+      margin: 0 0 .3em;
+      color: #684b26;
+      font-size: clamp(.58rem, 2.3vw, .66rem);
+      font-weight: 700;
+      letter-spacing: .09em;
+    }
+
+    .voucher-value {
+      margin: 0;
+      color: #3b291a;
+      font: 700 clamp(1.25rem, 5vw, 1.68rem)/1.05 var(--serif);
+    }
+
+    .foil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 1;
+      cursor: crosshair;
+      touch-action: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .is-revealed .foil {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .65s ease;
+    }
+
+    .controls {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      margin-top: 17px;
+    }
+
+    .hint {
+      margin: 0;
+      color: #c9c0b1;
+      font-size: .78rem;
+      line-height: 1.5;
+    }
+
+    .progress {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: min(100%, 220px);
+    }
+
+    .meter {
+      flex: 1;
+      height: 4px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e8c57429;
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      transform: scaleX(0);
+      transform-origin: left;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #b47e35, #ffe5a2);
+      transition: transform .18s ease-out;
+    }
+
+    .percentage {
+      width: 4ch;
+      color: #ebcc89;
+      font-size: .68rem;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .action {
+      min-height: 44px;
+      max-width: 100%;
+      padding: .55em 1.25em;
+      border: 1px solid #e8c57466;
+      border-radius: 999px;
+      background: #e8c5740c;
+      color: #f8e2b3;
+      font: 600 .78rem/1.3 var(--sans);
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .action:hover {
+      border-color: var(--gold);
+      background: #e8c57424;
+    }
+
+    .action--quiet {
+      border-color: transparent;
+      background: transparent;
+      text-decoration: underline;
+      text-underline-offset: .3em;
+      text-decoration-color: #e8c57480;
+    }
+
+    .action:focus-visible {
+      outline: 2px solid #ffe5a8;
+      outline-offset: 3px;
+    }
+
+    .prize h2:focus-visible {
+      outline: 2px solid #855421;
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .confetti {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .confetti i {
+      position: absolute;
+      top: var(--origin-y);
+      left: var(--origin-x);
+      width: var(--size);
+      height: var(--length);
+      border-radius: 1px;
+      opacity: 0;
+      background: var(--color);
+      animation: scatter var(--duration) ease-out var(--delay) both;
+    }
+
+    @keyframes scatter {
+      0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(0); }
+      10%  { opacity: 1; }
+      36%  { transform: translate3d(var(--arc-x), var(--arc-y), 0) rotate(var(--turn)); }
+      73%  { opacity: 1; }
+      100% { opacity: 0; transform: translate3d(var(--end-x), var(--end-y), 0)
+                                  rotate(var(--spin)) rotateY(540deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticket, .is-revealed .foil, .meter span, .action { transition: none; }
+      .confetti { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="pass">
+    <header>
+      <p class="eyebrow">FIRST EXAM • DECEMBER 7</p>
+      <h1>Golden Luck Pass <span>— For Sundas</span></h1>
+    </header>
+
+    <section class="ticket" id="ticket" aria-label="Golden Luck scratch-off ticket">
+      <div class="ticket-rail" aria-hidden="true">
+        <span>DECEMBER 7</span>
+        <span class="rail-star">✦</span>
+        <span>PASS NO. 01</span>
+      </div>
+
+      <div class="surface" id="surface">
+        <article class="prize" id="prize" aria-labelledby="prizeTitle">
+          <div class="wish">
+            <p class="badge"><span aria-hidden="true">✦</span> Official Good Luck Charm</p>
+            <h2 id="prizeTitle" tabindex="-1">Best of Luck, Sundas!</h2>
+            <p class="message">Walk into your December 7 paper with complete calm and confidence. You have worked hard for this—trust your mind, stay steady, and shine.</p>
+            <p class="couplet" lang="ur-Latn">
+              <span>Mehnat aur sabr ka phal hamesha roshan hota hai,</span>
+              <span>Har imtehaan mein tumhara hosla sab se buland hota hai.</span>
+            </p>
+          </div>
+
+          <div class="voucher">
+            <p class="voucher-label">Post-Paper Celebration Voucher</p>
+            <p class="voucher-value">1x Coffee &amp; Dessert Treat on Me</p>
+          </div>
+        </article>
+
+        <canvas class="foil" id="foil" aria-hidden="true" hidden>SCRATCH HERE FOR DECEMBER 7 LUCK — For Sundas</canvas>
+      </div>
+    </section>
+
+    <div class="controls" id="controls" hidden>
+      <p class="hint" id="hint">Rub the foil with a finger or mouse.</p>
+      <div class="progress">
+        <div class="meter" id="meter" role="progressbar" aria-label="Foil cleared"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="meterFill"></span>
+        </div>
+        <span class="percentage" id="percentage" aria-hidden="true">0%</span>
+      </div>
+      <button class="action action--quiet" id="revealButton" type="button" aria-controls="prize">
+        Reveal without scratching
+      </button>
+      <button class="action" id="recoatButton" type="button" aria-controls="prize" hidden>
+        <span aria-hidden="true">↻</span> Re-coat Gold Foil
+      </button>
+    </div>
+
+    <p class="sr-only" id="announcement" role="status"></p>
+  </main>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const byId = (id) => document.getElementById(id);
+      const ticket = byId("ticket");
+      const surface = byId("surface");
+      const foil = byId("foil");
+
+      // If Canvas is unavailable, leave the wish and voucher readable.
+      if (!foil.getContext) return;
+      const ctx = foil.getContext("2d");
+      const mask = document.createElement("canvas");
+      mask.width = mask.height = 192;
+      const coverage = mask.getContext("2d", { willReadFrequently: true });
+      if (!ctx || !coverage) return;
+
+      const prize = byId("prize");
+      const prizeTitle = byId("prizeTitle");
+      const hint = byId("hint");
+      const meter = byId("meter");
+      const meterFill = byId("meterFill");
+      const percentage = byId("percentage");
+      const revealButton = byId("revealButton");
+      const recoatButton = byId("recoatButton");
+      const announcement = byId("announcement");
+      const confetti = byId("confetti");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const SCRATCH_HINT = "Rub the foil with a finger or mouse.";
+      const REVEAL_AT = 55;
+      const TAU = 2 * Math.PI;
+      const serif = '"Cormorant Garamond", Georgia, serif';
+      const sans = '"Plus Jakarta Sans", system-ui, sans-serif';
+
+      let width = 0;
+      let height = 0;
+      let brush = 36;
+      let activePointer = null;
+      let previous = null;
+      let progressFrame = 0;
+      let currentPercent = 0;
+      let confettiTimer = 0;
+      let revealed = false;
+
+      function sparkle(x, y, radius, color) {
+        ctx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const angle = i * Math.PI / 4 - Math.PI / 2;
+          const r = i % 2 ? radius * .27 : radius;
+          const px = x + Math.cos(angle) * r;
+          const py = y + Math.sin(angle) * r;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+
+      function drawFoil(w, h) {
+        ctx.save();
+
+        // Opaque metal base, with a soft reflection and a brushed finish.
+        const metal = ctx.createLinearGradient(0, 0, w, h * .9);
+        [
+          [0, "#a16d2d"], [.15, "#d3a451"], [.29, "#f7db8b"],
+          [.39, "#fff1be"], [.51, "#d8aa56"], [.65, "#f1d286"],
+          [.78, "#ab752f"], [.91, "#f1d18a"], [1, "#aa7734"]
+        ].forEach(([stop, color]) => metal.addColorStop(stop, color));
+        ctx.fillStyle = metal;
+        ctx.fillRect(0, 0, w, h);
+
+        const glow = ctx.createRadialGradient(w * .48, h * .43, 0,
+                                             w * .48, h * .43, Math.max(w, h) * .65);
+        glow.addColorStop(0, "#fff3be99");
+        glow.addColorStop(1, "#6e3f160d");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.lineWidth = .65;
+        ctx.strokeStyle = "#673c131c";
+        ctx.beginPath();
+        for (let y = -w * .32; y < h; y += 2.8) {
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y + w * .32);
+        }
+        ctx.stroke();
+
+        let seed = 8311;
+        const grain = () => {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          return seed / 4294967296;
+        };
+
+        for (const color of ["#fff8d333", "#75481725"]) {
+          ctx.fillStyle = color;
+          for (let i = 0; i < Math.min(1600, w * h / 95); i++) {
+            ctx.fillRect(grain() * w, grain() * h, .4 + grain(), .65);
+          }
+        }
+
+        // Double engraved frame and a small stamped star medallion.
+        const inset = Math.min(17, w * .045);
+        const scale = Math.min(w / 400, 1);
+        const x = w / 2;
+        const y = h / 2;
+        const medallionY = y - 76 * scale;
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#6b441680";
+        ctx.strokeRect(inset, inset, w - 2 * inset, h - 2 * inset);
+        ctx.strokeStyle = "#fff4c8ad";
+        ctx.strokeRect(inset + 4, inset + 4, w - 2 * inset - 8, h - 2 * inset - 8);
+
+        ctx.strokeStyle = "#70491a94";
+        ctx.beginPath();
+        ctx.arc(x, medallionY, 16 * scale, 0, TAU);
+        ctx.stroke();
+        sparkle(x, medallionY + 1, 10 * scale, "#fff2bb");
+        sparkle(x, medallionY, 10 * scale, "#634016");
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const textWidth = w - 2 * inset - 18;
+
+        function stamp(text, baseline, font) {
+          ctx.font = font;
+          ctx.fillStyle = "#fff4c5b3";
+          ctx.fillText(text, x, baseline + 1.2, textWidth);
+          ctx.fillStyle = "#482c11";
+          ctx.fillText(text, x, baseline, textWidth);
+        }
+
+        stamp("SCRATCH HERE", y - 24 * scale, `700 ${45 * scale}px ${serif}`);
+        stamp("FOR DECEMBER 7 LUCK", y + 10 * scale,
+              `700 ${Math.max(9, 13 * scale)}px ${sans}`);
+        stamp("— For Sundas", y + 42 * scale, `italic 600 ${31 * scale}px ${serif}`);
+
+        const ruleY = y + 76 * scale;
+        ctx.strokeStyle = "#70491a80";
+        ctx.beginPath();
+        ctx.moveTo(x - 49 * scale, ruleY);
+        ctx.lineTo(x - 10 * scale, ruleY);
+        ctx.moveTo(x + 10 * scale, ruleY);
+        ctx.lineTo(x + 49 * scale, ruleY);
+        ctx.stroke();
+        sparkle(x, ruleY, 4 * scale, "#70491a");
+
+        ctx.restore();
+      }
+
+      function syncFoil(force = false) {
+        if (revealed) return;
+
+        const rect = surface.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const pixelsWide = Math.max(1, Math.round(rect.width * dpr));
+        const pixelsHigh = Math.max(1, Math.round(rect.height * dpr));
+        const sizeChanged = width !== rect.width || height !== rect.height;
+
+        if (!force && !sizeChanged && foil.width === pixelsWide && foil.height === pixelsHigh) return;
+        if (sizeChanged) previous = null;
+
+        width = rect.width;
+        height = rect.height;
+        brush = Math.min(56, Math.max(31, width * .135));
+
+        if (foil.width !== pixelsWide) foil.width = pixelsWide;
+        if (foil.height !== pixelsHigh) foil.height = pixelsHigh;
+        ctx.setTransform(pixelsWide / width, 0, 0, pixelsHigh / height, 0, 0);
+        coverage.setTransform(mask.width / width, 0, 0, mask.height / height, 0, 0);
+
+        // Repaint the metal, then restore the scratches after a resize or font load.
+        drawFoil(width, height);
+        ctx.save();
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.drawImage(mask, 0, 0, width, height);
+        ctx.restore();
+      }
+
+      function stroke(context, from, to) {
+        if (from && from.x === to.x && from.y === to.y) return;
+        context.beginPath();
+        if (!from) {
+          context.arc(to.x, to.y, brush / 2, 0, TAU);
+          context.fill();
+        } else {
+          context.lineWidth = brush;
+          context.lineCap = "round";
+          context.moveTo(from.x, from.y);
+          context.lineTo(to.x, to.y);
+          context.stroke();
+        }
+      }
+
+      function scratch(samples) {
+        const rect = foil.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.fillStyle = ctx.strokeStyle = "#000";
+
+        for (const sample of samples) {
+          const point = {
+            x: (sample.clientX - rect.left) * width / rect.width,
+            y: (sample.clientY - rect.top) * height / rect.height
+          };
+          stroke(ctx, previous, point);
+          stroke(coverage, previous, point);
+          previous = point;
+        }
+
+        ctx.restore();
+        if (!progressFrame) progressFrame = requestAnimationFrame(readCoverage);
+      }
+
+      function setProgress(value) {
+        if (value === currentPercent) return;
+        currentPercent = value;
+        meter.setAttribute("aria-valuenow", String(value));
+        meterFill.style.transform = `scaleX(${value / 100})`;
+        percentage.textContent = `${value}%`;
+      }
+
+      function readCoverage() {
+        progressFrame = 0;
+        if (revealed) return;
+
+        // Count the scratched area, not gestures. Overlapping strokes do not
+        // count twice. The small mask keeps pixel reads inexpensive.
+        const pixels = coverage.getImageData(0, 0, mask.width, mask.height).data;
+        let erasedAlpha = 0;
+        for (let i = 3; i < pixels.length; i += 4) erasedAlpha += pixels[i];
+        const cleared = erasedAlpha * 100 / (255 * mask.width * mask.height);
+
+        if (cleared >= REVEAL_AT) revealTicket();
+        else setProgress(Math.floor(cleared));
+      }
+
+      function endStroke() {
+        const id = activePointer;
+        activePointer = null;
+        previous = null;
+        if (id !== null && foil.hasPointerCapture(id)) foil.releasePointerCapture(id);
+      }
+
+      foil.addEventListener("pointerdown", (event) => {
+        if (revealed || activePointer !== null || event.button !== 0) return;
+        event.preventDefault();
+        activePointer = event.pointerId;
+        foil.setPointerCapture(event.pointerId);
+        scratch([event]);
+      });
+
+      foil.addEventListener("pointermove", (event) => {
+        if (revealed || event.pointerId !== activePointer) return;
+        const samples = event.getCoalescedEvents ? event.getCoalescedEvents() : [];
+        scratch(samples.length ? samples : [event]);
+      });
+
+      foil.addEventListener("pointerup", (event) => {
+        if (event.pointerId !== activePointer) return;
+        scratch([event]);
+        endStroke();
+      });
+
+      for (const eventName of ["pointercancel", "lostpointercapture"]) {
+        foil.addEventListener(eventName, (event) => {
+          if (event.pointerId === activePointer) endStroke();
+        });
+      }
+
+      function clearConfetti() {
+        clearTimeout(confettiTimer);
+        confetti.replaceChildren();
+      }
+
+      function celebrate() {
+        clearConfetti();
+        if (reducedMotion.matches) return;
+
+        const rect = surface.getBoundingClientRect();
+        const originY = Math.max(24, Math.min(window.innerHeight - 24, rect.top + rect.height * .46));
+        confetti.style.setProperty("--origin-x", `${rect.left + rect.width / 2}px`);
+        confetti.style.setProperty("--origin-y", `${originY}px`);
+
+        const golds = ["#fff1ba", "#e8c574", "#c58b3b", "#ffd783", "#b5752e"];
+        const spread = Math.min(window.innerWidth * .49, 285);
+        const pieces = document.createDocumentFragment();
+
+        for (let i = 0; i < 54; i++) {
+          const piece = document.createElement("i");
+          const dx = (Math.random() * 2 - 1) * spread;
+          const size = 3 + Math.random() * 5;
+          const spin = (Math.random() * 2 - 1) * 940;
+
+          piece.style.cssText = `
+            --size: ${size}px;
+            --length: ${size * (i % 4 ? 1.55 : 1)}px;
+            --color: ${golds[i % golds.length]};
+            --arc-x: ${dx * .48}px;
+            --arc-y: ${-(65 + Math.random() * 160)}px;
+            --end-x: ${dx}px;
+            --end-y: ${105 + Math.random() * 220}px;
+            --turn: ${spin * .38}deg;
+            --spin: ${spin}deg;
+            --duration: ${980 + Math.random() * 690}ms;
+            --delay: ${Math.random() * 140}ms;
+          `;
+          pieces.appendChild(piece);
+        }
+
+        confetti.appendChild(pieces);
+        confettiTimer = setTimeout(clearConfetti, 1900);
+      }
+
+      function revealTicket() {
+        if (revealed) return;
+        revealed = true;
+        endStroke();
+        cancelAnimationFrame(progressFrame);
+        progressFrame = 0;
+
+        ticket.classList.add("is-revealed");
+        prize.removeAttribute("aria-hidden");
+        setProgress(100);
+        hint.textContent = "Your Golden Luck Pass is revealed.";
+        recoatButton.hidden = false;
+        if (document.activeElement === revealButton) prizeTitle.focus();
+        revealButton.hidden = true;
+        announcement.textContent = "Ticket revealed. Your wish and celebration voucher are ready.";
+        celebrate();
+      }
+
+      function recoatTicket() {
+        clearConfetti();
+
+        coverage.save();
+        coverage.setTransform(1, 0, 0, 1, 0, 0);
+        coverage.clearRect(0, 0, mask.width, mask.height);
+        coverage.restore();
+
+        revealed = false;
+        syncFoil(true);
+        ticket.classList.remove("is-revealed");
+        setProgress(0);
+        hint.textContent = SCRATCH_HINT;
+        revealButton.hidden = false;
+        if (document.activeElement === recoatButton || prize.contains(document.activeElement)) {
+          revealButton.focus({ preventScroll: true });
+        }
+        recoatButton.hidden = true;
+        prize.setAttribute("aria-hidden", "true");
+        announcement.textContent = "Fresh gold foil. Ready to scratch again.";
+      }
+
+      revealButton.addEventListener("click", revealTicket);
+      recoatButton.addEventListener("click", recoatTicket);
+
+      byId("controls").hidden = false;
+      syncFoil(true);
+      foil.hidden = false;
+      prize.setAttribute("aria-hidden", "true");
+
+      window.addEventListener("resize", () => syncFoil(), { passive: true });
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(() => syncFoil());
+        observer.observe(surface);
+      }
+      if (document.fonts) document.fonts.ready.then(() => syncFoil(true));
+    })();
+  </script>
+</body>
+</html>
+```
